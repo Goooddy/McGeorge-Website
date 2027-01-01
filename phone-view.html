@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Phone view | McGeorge preview</title>
+<link rel="icon" href="images/favicon.svg" type="image/svg+xml">
+<style>
+@font-face{font-family:Inter;src:url(fonts/inter-latin-wght-normal.woff2) format("woff2");font-weight:100 900}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;background:#e5f0e9;font:500 14px/20px Inter,Arial,sans-serif;color:#020100;display:flex;flex-direction:column;align-items:center;gap:12px;padding:12px}
+.bar{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
+button{font:inherit;min-height:40px;padding:0 16px;border:1px solid #006625;border-radius:4px;background:#fff;color:#006625;cursor:pointer}
+button[aria-pressed=true]{background:#006625;color:#fff}
+.dev{flex:none;border:10px solid #020100;border-radius:36px;overflow:hidden;background:#fff}
+iframe{display:block;border:0;width:100%;height:100%}
+</style></head><body>
+<div class="bar"><button data-w="360" data-h="740">Small phone</button><button data-w="393" data-h="852" aria-pressed="true">Phone</button><button data-w="430" data-h="932">Large phone</button><button data-w="768" data-h="1024">Tablet</button><button id="home">Back to Home</button></div>
+<div class="dev"><iframe title="The website on a phone" src="index.html"></iframe></div>
+<script>
+var dev=document.querySelector(".dev"),f=document.querySelector("iframe"),B=[].slice.call(document.querySelectorAll("[data-w]")),cur=B[1];
+function size(){dev.style.width=+cur.dataset.w+20+"px";dev.style.height=Math.min(+cur.dataset.h+20,Math.max(500,innerHeight-76))+"px"}
+B.forEach(function(b){b.onclick=function(){cur=b;B.forEach(function(x){x.setAttribute("aria-pressed",x===b)});size()}});
+document.getElementById("home").onclick=function(){f.src="index.html?nocookie"};
+addEventListener("resize",size);size();
+</script></body></html>
